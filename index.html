@@ -237,23 +237,56 @@
         .mode-semester .data-table { width: 100% !important; } 
         .mode-semester .bottom-container { justify-content: flex-end !important; } 
 
-        /* ==================== PRINT CONFIGURATION ==================== */
-        @page {
+        
+/* ==================== PRINT CONFIGURATION - FINAL FIX ==================== */
+
+@page {
     size: A4 portrait;
-    margin: 10mm;
+    margin: 5mm;
 }
 
 @media print {
+
     html, body {
+        width: 100% !important;
         margin: 0 !important;
         padding: 0 !important;
         background: white !important;
     }
 
+    /* Sembunyikan seluruh tampilan website */
     body * {
         visibility: hidden !important;
     }
 
+    /* Buka kembali struktur induk area cetak */
+    #main-app,
+    .app-layout,
+    .main-content,
+    #section-main-dashboard,
+    .grid-main,
+    .sticky-preview {
+        display: block !important;
+        position: static !important;
+        width: auto !important;
+        height: auto !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        transform: none !important;
+    }
+
+    /* Sembunyikan elemen yang tidak diperlukan */
+    .sidebar,
+    .top-navbar,
+    .dashboard-header,
+    .left-column,
+    .preview-title {
+        display: none !important;
+    }
+
+    /* Tampilkan area kartu */
     #print-area,
     #print-area * {
         visibility: visible !important;
@@ -261,30 +294,56 @@
 
     #print-area {
         display: grid !important;
-        position: absolute !important;
-        top: 0 !important;
-        left: 0 !important;
+        position: static !important;
+
         grid-template-columns: repeat(2, 9.5cm) !important;
         grid-auto-rows: 6.8cm !important;
-        gap: 5mm !important;
+        grid-auto-flow: row !important;
+
+        column-gap: 5mm !important;
+        row-gap: 5mm !important;
+
         width: 19.5cm !important;
-        margin: 0 !important;
+        margin: 0 auto !important;
         padding: 0 !important;
+
+        justify-content: center !important;
+        align-content: start !important;
+        box-sizing: border-box !important;
     }
 
+    /* Ukuran kartu sebenarnya */
     #print-area .card {
+        display: block !important;
+        position: relative !important;
+
         width: 9.5cm !important;
         height: 6.8cm !important;
-        box-sizing: border-box !important;
+        min-width: 9.5cm !important;
+        max-width: 9.5cm !important;
+
         margin: 0 !important;
+        padding: 8px !important;
+        box-sizing: border-box !important;
+
+        background: white !important;
         border: 1.5px solid black !important;
+        border-radius: 0 !important;
         box-shadow: none !important;
+
         break-inside: avoid !important;
+        page-break-inside: avoid !important;
     }
 
-    img {
+    #print-area img {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
+    }
+
+    .editable-name:hover {
+        background: transparent !important;
+        color: inherit !important;
+        outline: none !important;
     }
 }
     </style>
