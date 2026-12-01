@@ -476,6 +476,15 @@
                             <label class="input-hint">Nama Instansi / Sekolah</label>
                             <input type="text" id="sch_name" value="SDN 1 LINGGA PURA TP. 2025/2026" oninput="render()">
                             
+<label class="input-hint">Judul Kop Kartu (Bisa Diedit Manual)</label>
+<input
+    type="text"
+    id="card_heading"
+    placeholder="KARTU PESERTA UJIAN SEKOLAH"
+    oninput="render()"
+>
+
+                            
                             <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-top: 8px;">
                                 <div>
                                     <label class="input-hint">Hari Pelaksanaan</label>
@@ -934,7 +943,10 @@
 
         const listTampil = dataSiswa.length > 0 ? dataSiswa : [{ Nama: 'NAMA PESERTA', NoPeserta: '000-000-000', TTL: 'Tempat, Tanggal Lahir', Ruang: '01', Foto: '', CustomFotoBase64: '' }];
 
-        const textKopKartu = CARD_MODE === 'ujian' ? 'KARTU PESERTA UJIAN SEKOLAH' : 'KARTU PESERTA UJIAN SEMESTER';
+        const textKopKartu = document.getElementById('card_heading').value.trim()
+    || (CARD_MODE === 'ujian'
+    ? 'KARTU PESERTA UJIAN SEKOLAH'
+    : 'KARTU PESERTA UJIAN SEMESTER');
 
         listTampil.forEach((s, index) => {
             const studentPhoto = s.CustomFotoBase64 || photoDatabase[s.Foto] || '';
