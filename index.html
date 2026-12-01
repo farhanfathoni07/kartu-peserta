@@ -953,6 +953,180 @@ select:focus {
     }
 
 }
+        
+/* =====================================================
+   EXAM-GEN V2.1 — DASHBOARD ENHANCEMENT
+===================================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid #edf0f6;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 5px 18px rgba(15,23,42,.035);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    right: -18px;
+    top: -25px;
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: var(--stat-bg, #eef2ff);
+    opacity: .8;
+}
+
+.stat-label {
+    color: #718096;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+.stat-number {
+    font-size: 27px;
+    font-weight: 800;
+    color: #172033;
+    margin-top: 9px;
+    position: relative;
+    z-index: 1;
+}
+
+.stat-icon {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.participant-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.participant-toolbar input {
+    flex: 1;
+    min-width: 180px;
+    margin: 0;
+}
+
+.participant-count {
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+    white-space: nowrap;
+}
+
+.participant-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 540px;
+}
+
+.participant-table th {
+    background: #f5f6fb;
+    color: #64748b;
+    padding: 13px;
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.participant-table td {
+    padding: 12px 13px;
+    border-bottom: 1px solid #edf0f6;
+    font-size: 12px;
+    color: #334155;
+}
+
+.participant-table tr:hover td {
+    background: #f8faff;
+}
+
+.btn-small {
+    border: none;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 2px;
+}
+
+.btn-edit-small {
+    background: #eef2ff;
+    color: #4f46e5;
+}
+
+.btn-delete-small {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.empty-data {
+    text-align: center;
+    color: #94a3b8;
+    padding: 25px !important;
+}
+
+.storage-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    color: #64748b;
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+.storage-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+}
+
+@media(max-width: 1000px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 500px) {
+    .stats-grid {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 14px;
+    }
+
+    .stat-number {
+        font-size: 23px;
+    }
+
+    .stat-label {
+        font-size: 9px;
+    }
+
+    .participant-toolbar {
+        align-items: stretch;
+    }
+}
 
     </style>
 </head>
@@ -1061,6 +1235,35 @@ select:focus {
                     <p id="dashboard-desc">Kelola data instansi, tanda tangan pejabat, dan unggah basis data siswa secara instan.</p>
                 </div>
 
+<!-- DASHBOARD STATISTICS -->
+<div class="stats-grid">
+
+    <div class="stat-card" style="--stat-bg:#e0e7ff">
+        <div class="stat-icon">👨‍🎓</div>
+        <div class="stat-label">Total Peserta</div>
+        <div class="stat-number" id="stat-total">0</div>
+    </div>
+
+    <div class="stat-card" style="--stat-bg:#d1fae5">
+        <div class="stat-icon">📸</div>
+        <div class="stat-label">Foto Terpasang</div>
+        <div class="stat-number" id="stat-photo">0</div>
+    </div>
+
+    <div class="stat-card" style="--stat-bg:#fef3c7">
+        <div class="stat-icon">🏫</div>
+        <div class="stat-label">Jumlah Ruangan</div>
+        <div class="stat-number" id="stat-room">0</div>
+    </div>
+
+    <div class="stat-card" style="--stat-bg:#dbeafe">
+        <div class="stat-icon">🖨️</div>
+        <div class="stat-label">Mode Kartu</div>
+        <div class="stat-number" id="stat-mode" style="font-size:19px">UJIAN</div>
+    </div>
+
+</div>
+
                 <div class="grid-main">
                     <div class="left-column">
                         <div class="panel">
@@ -1079,6 +1282,65 @@ select:focus {
                                     <input type="file" id="bulkPhotos" accept="image/*" multiple onchange="handleBulkPhotos(event)">
                                     <div class="upload-label" id="lblPhotos">Unggah Foto Massal Sekaligus</div>
                                 </div>
+                                
+<!-- PARTICIPANT MANAGEMENT -->
+<div class="panel" style="margin-top:25px">
+
+    <h3>📋 Manajemen Data Peserta</h3>
+
+    <div class="participant-toolbar">
+        <input
+            type="text"
+            id="search-participant"
+            placeholder="Cari nama, nomor peserta, atau ruang..."
+            oninput="renderParticipantTable()"
+        >
+
+        <span class="participant-count" id="participant-count">
+            0 Peserta
+        </span>
+    </div>
+
+    <div style="overflow-x:auto">
+        <table class="participant-table">
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Nama Peserta</th>
+                    <th>No. Peserta</th>
+                    <th>Ruang</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="participant-table-body">
+                <tr>
+                    <td colspan="5" class="empty-data">
+                        Belum ada data peserta.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+        <button class="btn btn-template" style="width:auto;margin:0"
+            onclick="exportParticipantData()">
+            📥 Ekspor Data Peserta
+        </button>
+
+        <button class="btn btn-danger" style="margin:0"
+            onclick="deleteAllParticipants()">
+            🗑️ Hapus Semua Peserta
+        </button>
+    </div>
+
+    <div class="storage-status">
+        <span class="storage-dot"></span>
+        Penyimpanan otomatis browser aktif
+    </div>
+
+</div>
+
                             </div>
 
                             <label class="input-hint">Nama Instansi / Sekolah</label>
@@ -1595,7 +1857,213 @@ select:focus {
             `;
             area.appendChild(div);
         });
+        
     }
+    
+/* =====================================================
+   EXAM-GEN V2.1 — STATISTICS & PARTICIPANT MANAGEMENT
+===================================================== */
+
+// Statistik dashboard
+function updateDashboardStats() {
+    const total = dataSiswa.length;
+
+    const totalPhoto = dataSiswa.filter(s =>
+        s.CustomFotoBase64 || photoDatabase[s.Foto]
+    ).length;
+
+    const rooms = new Set(
+        dataSiswa.map(s => String(s.Ruang || '').trim()).filter(Boolean)
+    );
+
+    document.getElementById('stat-total').textContent = total;
+    document.getElementById('stat-photo').textContent = totalPhoto;
+    document.getElementById('stat-room').textContent = rooms.size;
+    document.getElementById('stat-mode').textContent =
+        CARD_MODE === 'ujian' ? 'UJIAN' : 'SEMESTER';
+}
+
+// Tabel peserta
+function renderParticipantTable() {
+    const tbody = document.getElementById('participant-table-body');
+    const search = (
+        document.getElementById('search-participant')?.value || ''
+    ).toLowerCase().trim();
+
+    const filtered = dataSiswa
+        .map((s, index) => ({ ...s, originalIndex: index }))
+        .filter(s =>
+            String(s.Nama || '').toLowerCase().includes(search) ||
+            String(s.NoPeserta || '').toLowerCase().includes(search) ||
+            String(s.Ruang || '').toLowerCase().includes(search)
+        );
+
+    document.getElementById('participant-count').textContent =
+        `${filtered.length} dari ${dataSiswa.length} Peserta`;
+
+    tbody.innerHTML = '';
+
+    if (filtered.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="5" class="empty-data">
+                    ${dataSiswa.length ? 'Data tidak ditemukan.' : 'Belum ada data peserta.'}
+                </td>
+            </tr>`;
+        return;
+    }
+
+    filtered.forEach((s, index) => {
+        const tr = document.createElement('tr');
+
+        const values = [
+            index + 1,
+            s.Nama || '-',
+            s.NoPeserta || '-',
+            s.Ruang || '-'
+        ];
+
+        values.forEach(value => {
+            const td = document.createElement('td');
+            td.textContent = value;
+            tr.appendChild(td);
+        });
+
+        const action = document.createElement('td');
+
+        const edit = document.createElement('button');
+        edit.className = 'btn-small btn-edit-small';
+        edit.textContent = '✏️ Edit';
+        edit.onclick = () => changeNameInline(s.originalIndex);
+
+        const del = document.createElement('button');
+        del.className = 'btn-small btn-delete-small';
+        del.textContent = '🗑️ Hapus';
+        del.onclick = () => deleteParticipant(s.originalIndex);
+
+        action.append(edit, del);
+        tr.appendChild(action);
+        tbody.appendChild(tr);
+    });
+}
+
+// Hapus satu peserta
+function deleteParticipant(index) {
+    const student = dataSiswa[index];
+    if (!student) return;
+
+    if (confirm(`Hapus peserta ${student.Nama || 'ini'}?`)) {
+        dataSiswa.splice(index, 1);
+        render();
+    }
+}
+
+// Hapus semua peserta
+function deleteAllParticipants() {
+    if (!dataSiswa.length) {
+        alert('Belum ada data peserta.');
+        return;
+    }
+
+    if (confirm('PERINGATAN! Hapus seluruh data peserta?')) {
+        dataSiswa = [];
+        render();
+    }
+}
+
+// Ekspor data peserta ke Excel
+function exportParticipantData() {
+    if (!dataSiswa.length) {
+        alert('Tidak ada data untuk diekspor.');
+        return;
+    }
+
+    const rows = dataSiswa.map(s => ({
+        Nama: s.Nama || '',
+        NoPeserta: s.NoPeserta || '',
+        TTL: s.TTL || '',
+        Ruang: s.Ruang || '',
+        Foto: s.Foto || ''
+    }));
+
+    const ws = XLSX.utils.json_to_sheet(rows);
+    const wb = XLSX.utils.book_new();
+
+    XLSX.utils.book_append_sheet(wb, ws, 'Data Peserta');
+    XLSX.writeFile(wb, 'Data_Peserta_EXAM_GEN.xlsx');
+}
+
+// Penyimpanan otomatis data aplikasi
+function saveAppData() {
+    const state = {
+        version: '2.1',
+        dataSiswa,
+        photoDatabase,
+        img,
+        settings: {
+            sch_name: document.getElementById('sch_name').value,
+            card_heading: document.getElementById('card_heading').value,
+            exam_day: document.getElementById('exam_day').value,
+            exam_date: document.getElementById('exam_date').value,
+            ks_name: document.getElementById('ks_name').value,
+            ks_nip: document.getElementById('ks_nip').value
+        }
+    };
+
+    try {
+        localStorage.setItem('examGenAppData', JSON.stringify(state));
+    } catch (error) {
+        console.warn('Penyimpanan browser gagal:', error);
+    }
+}
+
+// Memulihkan data aplikasi
+function loadAppData() {
+    try {
+        const saved = localStorage.getItem('examGenAppData');
+
+        if (saved) {
+            const state = JSON.parse(saved);
+
+            if (Array.isArray(state.dataSiswa)) {
+                dataSiswa = state.dataSiswa;
+            }
+
+            if (state.photoDatabase && typeof state.photoDatabase === 'object') {
+                photoDatabase = state.photoDatabase;
+            }
+
+            if (state.img && typeof state.img === 'object') {
+                img = { ...img, ...state.img };
+            }
+
+            if (state.settings) {
+                Object.entries(state.settings).forEach(([id, value]) => {
+                    const element = document.getElementById(id);
+                    if (element) element.value = value ?? '';
+                });
+            }
+        }
+    } catch (error) {
+        console.warn('Data tersimpan tidak dapat dipulihkan:', error);
+    }
+
+    render();
+}
+
+// Integrasi fitur baru ke fungsi render lama
+// Tambahkan tiga baris berikut di akhir fungsi render() lama:
+//
+// updateDashboardStats();
+// renderParticipantTable();
+// saveAppData();
+
+// Jalankan pemulihan data saat aplikasi pertama dibuka
+loadAppData();
+updateDashboardStats();
+renderParticipantTable();
+saveAppData();
+    
 </script>
 </body>
 </html>
