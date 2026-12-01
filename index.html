@@ -238,13 +238,55 @@
         .mode-semester .bottom-container { justify-content: flex-end !important; } 
 
         /* ==================== PRINT CONFIGURATION ==================== */
-        @media print { 
-            .sidebar, .main-content, .top-navbar, .container, #login-page, .dashboard-container, .preview-title { display: none !important; } 
-            body { background: white; padding: 0; }
-            #print-area { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 10mm !important; margin: 0 !important; }
-            .card { box-shadow: none !important; border-radius: 0 !important; }
-            .editable-name:hover { background: transparent; color: inherit; outline: none; }
-        }
+        @page {
+    size: A4 portrait;
+    margin: 10mm;
+}
+
+@media print {
+    html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white !important;
+    }
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    #print-area,
+    #print-area * {
+        visibility: visible !important;
+    }
+
+    #print-area {
+        display: grid !important;
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        grid-template-columns: repeat(2, 9.5cm) !important;
+        grid-auto-rows: 6.8cm !important;
+        gap: 5mm !important;
+        width: 19.5cm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    #print-area .card {
+        width: 9.5cm !important;
+        height: 6.8cm !important;
+        box-sizing: border-box !important;
+        margin: 0 !important;
+        border: 1.5px solid black !important;
+        box-shadow: none !important;
+        break-inside: avoid !important;
+    }
+
+    img {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}
     </style>
 </head>
 <body>
